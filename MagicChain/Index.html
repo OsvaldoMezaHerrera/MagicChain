@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificación Turística</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <span class="header-title">Certificación turística</span>
+            <button class="wallet-button">Wallet</button>
+        </header>
+
+        <main class="app-content">
+
+            <div id="home-screen" class="screen active">
+                <div class="home-header">
+                    <h3>Explora sitios certificados</h3>
+                    <p>Verifica certificados en blockchain y gana tokens</p>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" placeholder="Busca sitios">
+                    <select>
+                        <option value="todos">Todos</option>
+                        </select>
+                    <button class="search-button">Buscar sitio</button>
+                </div>
+
+                <div class="site-list">
+                    <div class="site-card">
+                        <img src="image_d60c18.jpg" alt="Tepoztlan" class="site-image-clip">
+                        <div class="site-card-content">
+                            <div>
+                                <h3>Tepoztlan</h3>
+                                <span>Cultural</span>
+                            </div>
+                            <button class="view-button">Ver</button>
+                        </div>
+                    </div>
+                    <div class="site-card">
+                        <img src="image_d60c18.jpg" alt="Xochitepec" class="site-image-clip" style="object-position: 0 -170px;">
+                        <div class="site-card-content">
+                            <div>
+                                <h3>Xochitepec</h3>
+                                <span>Cultural</span>
+                            </div>
+                            <button class="view-button">Ver</button>
+                        </div>
+                    </div>
+                    <div class="site-card">
+                        <img src="image_d60c18.jpg" alt="Cuernavaca" class="site-image-clip" style="object-position: 0 -340px;">
+                        <div class="site-card-content">
+                            <div>
+                                <h3>Cuernavaca</h3>
+                                <span>Cultural</span>
+                            </div>
+                            <button class="view-button">Ver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="map-screen" class="screen">
+                <div class="filter-buttons">
+                    <button class="filter-btn active">Todos</button>
+                    <button class="filter-btn">General</button>
+                    <button class="filter-btn">Popular</button>
+                </div>
+                <img src="image_d60c1d.jpg" alt="Mapa de Washington" class="map-image">
+            </div>
+
+            <div id="profile-screen" class="screen">
+                <div class="profile-header">
+                    <img src="image_d60c1f.png" alt="Foto de perfil" class="profile-pic">
+                    <h2>César Gabriel Medina Nava</h2>
+                    <p>20243ds023@utez.edu.mx</p>
+                </div>
+                <ul class="profile-options">
+                    <li>
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div class="option-content">
+                            <h4>Datos</h4>
+                            <p>2802 Walt Nuzum Farm Road...</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-map-marker-alt"></i>
+                        <div class="option-content">
+                            <h4>Dirección</h4>
+                            <p>2802 Walt Nuzum Farm Road...</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-bus"></i>
+                        <div class="option-content">
+                            <h4>Metodos de viaje</h4>
+                            <p>Automóvil, Avion, Subway...</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-language"></i>
+                        <div class="option-content">
+                            <h4>Idioma</h4>
+                            <p>Español, Inglés, Japones, Frances ...</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-wallet"></i>
+                        <div class="option-content">
+                            <h4>Wallets</h4>
+                            <p>1A1zP1eP5QGefi2DMPTfTL...</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-cog"></i>
+                        <div class="option-content">
+                            <h4>Configuración</h4>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div id="wallet-screen" class="screen">
+                <div class="balance-section">
+                    <h2>Mis creditos</h2>
+                    <div class="balance-amount">
+                        $12,239 <span>USD</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn">Enviar</button>
+                    <button class="action-btn">Recibir</button>
+                </div>
+
+                <div class="transaction-history">
+                    <h3>Mis movimientos</h3>
+                    <ul class="transaction-list">
+                        <li class="transaction-item">
+                            <div class="transaction-icon envio">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Envio</h4>
+                                <p>Hoy, 14:30</p>
+                            </div>
+                            <span class="transaction-amount negative">-0.0010 XLM</span>
+                        </li>
+                        <li class="transaction-item">
+                            <div class="transaction-icon recibe">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Recibe</h4>
+                                <p>Hoy, 14:30</p>
+                            </div>
+                            <span class="transaction-amount positive">+0.0010 XLM</span>
+                        </li>
+                        <li class="transaction-item">
+                            <div class="transaction-icon envio">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h4>Envio</h4>
+                                <p>Hoy, 14:30</p>
+                            </div>
+                            <span class="transaction-amount negative">-0.0010 XLM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+
+        <nav class="app-nav">
+            <a href="#home-screen" class="nav-item active">
+                <i class="fa-solid fa-home"></i>
+            </a>
+            <a href="#map-screen" class="nav-item">
+                <i class="fa-solid fa-map"></i>
+            </a>
+            <a href="#profile-screen" class="nav-item">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <a href="#wallet-screen" class="nav-item">
+                <i class="fa-solid fa-coins"></i>
+            </a>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

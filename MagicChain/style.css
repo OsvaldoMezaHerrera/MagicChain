@@ -1,0 +1,403 @@
+/* --- Variables Globales --- */
+:root {
+    --primary-color: #208b7e; /* Verde principal de la app */
+    --light-gray-bg: #f8f9fa;
+    --border-color: #e9ecef;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --positive-color: #388e3c;
+    --negative-color: #d32f2f;
+}
+
+/* --- Estilos Base --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 414px; /* Ancho de un iPhone X/11 Pro Max */
+    height: 896px; /* Alto de un iPhone X/11 Pro Max */
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Cabecera --- */
+.app-header {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+    flex-shrink: 0;
+}
+
+.header-title {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.wallet-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* --- Contenido Principal y Pantallas --- */
+.app-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #fff;
+}
+
+.screen {
+    display: none; /* Ocultas por defecto */
+    padding: 20px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.screen.active {
+    display: block; /* Visibles cuando tienen la clase 'active' */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Navegación Inferior --- */
+.app-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-color);
+    background-color: #ffffff;
+    flex-shrink: 0;
+}
+
+.nav-item {
+    color: #adb5bd; /* Color de icono inactivo */
+    text-decoration: none;
+    font-size: 1.6rem;
+    padding: 10px;
+}
+
+.nav-item.active {
+    color: var(--primary-color); /* Color de icono activo */
+}
+
+/* --- Pantalla 1: Home --- */
+.home-header {
+    margin-bottom: 20px;
+}
+.home-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}
+.home-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.search-container input,
+.search-container select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box; /* Importante para que el padding no desborde */
+}
+
+.search-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.site-list {
+    margin-top: 30px;
+}
+
+.site-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.site-image-clip {
+    width: 100%;
+    height: 170px; /* Alto fijo para la imagen */
+    object-fit: cover; /* Recorta la imagen para que encaje */
+}
+
+.site-card-content {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-card-content h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.2rem;
+}
+
+.site-card-content span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.view-button {
+    background-color: #fff;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 25px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* --- Pantalla 2: Mapa --- */
+.filter-buttons {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    color: var(--text-light);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* --- Pantalla 3: Perfil --- */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid var(--border-color);
+}
+
+.profile-header h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    color: var(--text-dark);
+}
+
+.profile-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.profile-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-options li {
+    display: flex;
+    align-items: center;
+    padding: 18px 10px;
+    background-color: var(--light-gray-bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.profile-options li i {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    width: 30px;
+    text-align: center;
+    margin-right: 20px;
+}
+
+.option-content h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.option-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 250px;
+}
+
+/* --- Pantalla 4: Wallet --- */
+.balance-section {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--light-gray-bg);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.balance-section h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.balance-amount {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.balance-amount span {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-left: 5px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.transaction-history h3 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.transaction-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--light-gray-bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.transaction-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1rem;
+}
+
+.transaction-icon.envio {
+    background-color: #dcedc8; /* Verde claro */
+    color: #689f38; /* Verde oscuro */
+}
+
+.transaction-icon.recibe {
+    background-color: #e1bee7; /* Morado claro */
+    color: #8e24aa; /* Morado oscuro */
+}
+
+.transaction-details {
+    flex-grow: 1;
+}
+
+.transaction-details h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.transaction-details p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.transaction-amount {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.transaction-amount.negative {
+    color: var(--negative-color);
+}
+
+.transaction-amount.positive {
+    color: var(--positive-color);
+}
